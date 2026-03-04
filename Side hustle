@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Side Hustle Idea Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background: #f9f9f9; color: #333; }
+    h1 { text-align: center; color: #0066cc; }
+    form { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    label { display: block; margin: 10px 0 5px; font-weight: bold; }
+    input, select, textarea { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; }
+    button { background: #0066cc; color: white; padding: 12px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+    button:hover { background: #0052a3; }
+    #result { margin-top: 30px; padding: 20px; background: #e6f7ff; border-left: 5px solid #0066cc; border-radius: 4px; display: none; }
+    .idea { margin-bottom: 20px; padding: 15px; background: white; border-radius: 6px; box-shadow: 0 1px 5px rgba(0,0,0,0.1); }
+    .idea h3 { margin-top: 0; color: #0066cc; }
+  </style>
+</head>
+<body>
+  <h1>Side Hustle Idea Generator</h1>
+  <p style="text-align:center;">Tell me a bit about yourself and get tailored ideas to make extra money in 2026!</p>
+
+  <form id="hustleForm">
+    <label for="skills">Your skills/interests (e.g., writing, computers, driving, design):</label>
+    <input type="text" id="skills" placeholder="e.g., good with tech, creative, local knowledge" required>
+
+    <label for="time">Hours per week available:</label>
+    <select id="time" required>
+      <option value="">Select...</option>
+      <option value="5-10">5-10 hours</option>
+      <option value="10-20">10-20 hours</option>
+      <option value="20+">20+ hours</option>
+    </select>
+
+    <label for="location">Location (helps for local ideas):</label>
+    <input type="text" id="location" value="Philadelphia, PA" placeholder="e.g., Philadelphia, PA">
+
+    <label for="goals">Income goal per month (optional):</label>
+    <input type="text" id="goals" placeholder="e.g., $500 extra">
+
+    <button type="submit">Generate Ideas</button>
+  </form>
+
+  <div id="result">
+    <h2>Your Personalized Side Hustle Ideas</h2>
+    <div id="ideasContainer"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('hustleForm');
+    const resultDiv = document.getElementById('result');
+    const ideasContainer = document.getElementById('ideasContainer');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const skills = document.getElementById('skills').value.toLowerCase();
+      const time = document.getElementById('time').value;
+      const location = document.getElementById('location').value;
+      const goals = document.getElementById('goals').value || 'extra cash';
+
+      ideasContainer.innerHTML = ''; // Clear previous
+
+      // Simple rule-based generator (expandable!)
+      let ideas = [];
+
+      if (skills.includes('tech') || skills.includes('computer') || skills.includes('coding')) {
+        ideas.push({
+          title: "Freelance AI Prompt Engineer or Tool Builder",
+          desc: "Use tools like Grok/Claude to create custom prompts or simple web tools for clients on Upwork/Fiverr. Low startup, high demand in 2026.",
+          estIncome: "$500–$3,000+/month",
+          startup: "Free (laptop + free AI access)",
+          steps: "1. Sign up on Upwork. 2. Offer 'AI automation setups'. 3. Build portfolio with free tools."
+        });
+      }
+
+      if (skills.includes('local') || location.toLowerCase().includes('philly') || location.toLowerCase().includes('philadelphia')) {
+        ideas.push({
+          title: "Philly Local Service Connector",
+          desc: "Build/run a simple site or social page connecting people to local services (e.g., parking tips, food deals, handyman). Monetize with ads or leads.",
+          estIncome: "$300–$1,500/month via affiliates/ads",
+          startup: "$0–$50 (domain)",
+          steps: "1. Use free Carrd/WordPress. 2. Post on local Facebook groups. 3. Add affiliate links to SpotHero or local businesses."
+        });
+      }
+
+      if (time.includes('5-10') || time.includes('10-20')) {
+        ideas.push({
+          title: "Affiliate Content Creator (Niche Blog/YouTube Shorts)",
+          desc: "Write/review products in your niche (e.g., Philly tech gadgets) with affiliate links (Amazon, etc.).",
+          estIncome: "$200–$2,000+/month passive after growth",
+          startup: "Free–$100 (hosting)",
+          steps: "1. Start free on Medium/Substack. 2. Use AI for content. 3. Promote on Reddit/TikTok."
+        });
+      }
+
+      // Fallback generic ideas
+      if (ideas.length === 0) {
+        ideas.push({
+          title: "Digital Product Seller",
+          desc: "Create and sell Notion templates, printables, or e-guides on Etsy/Gumroad (e.g., side hustle trackers).",
+          estIncome: "$400–$5,000+/month scalable",
+          startup: "Free–$20",
+          steps: "1. Use Canva/Notion. 2. List on Etsy. 3. Promote on social."
+        });
+      }
+
+      ideas.forEach(idea => {
+        const div = document.createElement('div');
+        div.className = 'idea';
+        div.innerHTML = `
+          <h3>${idea.title}</h3>
+          <p><strong>Description:</strong> ${idea.desc}</p>
+          <p><strong>Est. Monthly Income:</strong> ${idea.estIncome}</p>
+          <p><strong>Startup Cost:</strong> ${idea.startup}</p>
+          <p><strong>Quick Start Steps:</strong> ${idea.steps}</p>
+        `;
+        ideasContainer.appendChild(div);
+      });
+
+      resultDiv.style.display = 'block';
+      resultDiv.scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
